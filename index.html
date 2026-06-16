@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Wall Street Challenge - Race to Become the Richest Bank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animation Container -->
+    <div class="animated-background"></div>
+    <canvas id="background-canvas"></canvas>
+
+    <!-- Audio Element -->
+    <audio id="bgm" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Audio Controls (Top Right) -->
+    <div class="audio-controls">
+        <button id="music-toggle" class="audio-btn" title="Toggle Music">
+            <i class="fas fa-music"></i>
+        </button>
+        <input type="range" id="volume-slider" min="0" max="100" value="30" class="volume-slider" title="Volume">
+        <span id="volume-label" class="volume-label">30%</span>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen active">
+        <div class="title-content">
+            <div class="animated-coins"></div>
+            <h1 class="main-title">💰 WALL STREET CHALLENGE</h1>
+            <p class="subtitle">Race to Become the Richest Bank</p>
+            <p class="course-info">Grade 11 Mathematics | Unit 3 Lesson 1 | Simple Interest</p>
+            <div class="sparkles-container"></div>
+            <button id="start-btn" class="btn-primary">START GAME</button>
+        </div>
+    </div>
+
+    <!-- Team Introduction Screen -->
+    <div id="team-intro-screen" class="screen">
+        <h2 class="screen-title">SELECT YOUR TEAMS</h2>
+        <div class="teams-container">
+            <div class="team-card" data-team="titan">
+                <div class="team-logo">🦁</div>
+                <h3>TITAN BANK</h3>
+                <div class="team-color" style="background: #E74C3C;"></div>
+                <div class="bank-points">0 BP</div>
+            </div>
+            <div class="team-card" data-team="imperial">
+                <div class="team-logo">🦅</div>
+                <h3>IMPERIAL BANK</h3>
+                <div class="team-color" style="background: #3498DB;"></div>
+                <div class="bank-points">0 BP</div>
+            </div>
+            <div class="team-card" data-team="fortune">
+                <div class="team-logo">🐂</div>
+                <h3>FORTUNE BANK</h3>
+                <div class="team-color" style="background: #1DB954;"></div>
+                <div class="bank-points">0 BP</div>
+            </div>
+            <div class="team-card" data-team="legacy">
+                <div class="team-logo">👑</div>
+                <h3>LEGACY BANK</h3>
+                <div class="team-color" style="background: #FFD700;"></div>
+                <div class="bank-points">0 BP</div>
+            </div>
+        </div>
+        <button id="continue-btn" class="btn-primary">CONTINUE TO GAME</button>
+    </div>
+
+    <!-- Live Scoreboard -->
+    <div id="scoreboard" class="scoreboard">
+        <h3>LIVE SCOREBOARD</h3>
+        <div class="scoreboard-content">
+            <div class="score-row titan-row">
+                <span class="team-name">🦁 Titan Bank</span>
+                <span class="score-value" data-team="titan">0</span>
+            </div>
+            <div class="score-row imperial-row">
+                <span class="team-name">🦅 Imperial Bank</span>
+                <span class="score-value" data-team="imperial">0</span>
+            </div>
+            <div class="score-row fortune-row">
+                <span class="team-name">🐂 Fortune Bank</span>
+                <span class="score-value" data-team="fortune">0</span>
+            </div>
+            <div class="score-row legacy-row">
+                <span class="team-name">👑 Legacy Bank</span>
+                <span class="score-value" data-team="legacy">0</span>
+            </div>
+        </div>
+        <div class="scoreboard-buttons">
+            <button class="score-btn" data-action="add" data-points="10">+10</button>
+            <button class="score-btn" data-action="add" data-points="20">+20</button>
+            <button class="score-btn" data-action="add" data-points="30">+30</button>
+            <button class="score-btn" data-action="add" data-points="40">+40</button>
+            <button class="score-btn" data-action="add" data-points="50">+50</button>
+            <button class="score-btn" data-action="add" data-points="100">+100</button>
+            <button class="score-btn" data-action="add" data-points="200">+200</button>
+            <button class="score-btn subtract" data-action="subtract" data-points="10">-10</button>
+            <button class="score-btn subtract" data-action="subtract" data-points="20">-20</button>
+            <button class="score-btn subtract" data-action="subtract" data-points="50">-50</button>
+            <button class="score-btn special" data-action="double">DOUBLE</button>
+            <button class="score-btn special" data-action="steal">STEAL</button>
+            <button class="score-btn special danger" data-action="bankrupt">BANKRUPT</button>
+            <button class="score-btn reset" data-action="reset">RESET</button>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div id="game-container" class="game-container">
+        <!-- Round Screens -->
+        <div id="round-screens"></div>
+    </div>
+
+    <!-- Final Screen -->
+    <div id="final-screen" class="screen">
+        <div class="final-content">
+            <h2>🏆 CENTRAL BANK CRISIS - FINAL ROUND</h2>
+            <p>Your bank owns: <span class="final-amount">฿500,000</span></p>
+            <div class="final-choices">
+                <div class="final-card high-risk">
+                    <h4>HIGH RISK</h4>
+                    <p class="rate">10%</p>
+                    <p class="period">12 years</p>
+                </div>
+                <div class="final-card medium-risk">
+                    <h4>MEDIUM RISK</h4>
+                    <p class="rate">5%</p>
+                    <p class="period">12 years</p>
+                </div>
+                <div class="final-card low-risk">
+                    <h4>LOW RISK</h4>
+                    <p class="rate">2%</p>
+                    <p class="period">12 years</p>
+                </div>
+            </div>
+            <div class="final-explanation">
+                <h4>Teams defend your choice!</h4>
+                <textarea placeholder="Explain your choice..."></textarea>
+                <button id="submit-final" class="btn-primary">SUBMIT & CALCULATE</button>
+            </div>
+            <div id="final-results" class="final-results"></div>
+        </div>
+    </div>
+
+    <!-- Champion Screen -->
+    <div id="champion-screen" class="screen">
+        <div class="champion-content">
+            <div class="fireworks"></div>
+            <h2>🥇 WORLD BANK CHAMPION</h2>
+            <div class="champion-card" id="champion-card"></div>
+            <div id="champion-scores"></div>
+            <button id="play-again-btn" class="btn-primary">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- Spinning Wheel Modal -->
+    <div id="wheel-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3>SPINNING WHEEL</h3>
+            <div class="wheel-container">
+                <div id="spinning-wheel" class="spinning-wheel">
+                    <div class="wheel-segment" style="background: #FFD700; transform: rotate(0deg);">+20</div>
+                    <div class="wheel-segment" style="background: #1DB954; transform: rotate(45deg);">+50</div>
+                    <div class="wheel-segment" style="background: #3498DB; transform: rotate(90deg);">+100</div>
+                    <div class="wheel-segment" style="background: #E74C3C; transform: rotate(135deg);">-50</div>
+                    <div class="wheel-segment" style="background: #9B59B6; transform: rotate(180deg);">DOUBLE</div>
+                    <div class="wheel-segment" style="background: #F39C12; transform: rotate(225deg);">STEAL</div>
+                    <div class="wheel-segment" style="background: #1ABC9C; transform: rotate(270deg);">JACKPOT</div>
+                    <div class="wheel-segment" style="background: #E67E22; transform: rotate(315deg);">BANKRUPT</div>
+                </div>
+                <div class="wheel-pointer"></div>
+            </div>
+            <button id="spin-btn" class="btn-primary">SPIN THE WHEEL</button>
+            <div id="wheel-result"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
